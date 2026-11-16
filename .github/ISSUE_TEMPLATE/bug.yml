@@ -1,0 +1,45 @@
+name: Defeito
+description: Algo que já existe e não funciona como deveria.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Título: diga o sintoma (ex.: "Convite expirado mostra erro genérico").
+        **Defeito sem milestone não entra no progresso do cliente.** Se ele é trabalho previsto da etapa, ponha no milestone; se é manutenção, deixe sem e marque a segunda opção abaixo.
+        Problema de segurança: não abra issue pública. Use o aviso privado de vulnerabilidade do repositório.
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que deveria acontecer
+    validations:
+      required: true
+  - type: textarea
+    id: ocorre
+    attributes:
+      label: O que acontece
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Onde ocorre
+      description: Produção, local, versão ou commit.
+  - type: checkboxes
+    id: milestone
+    attributes:
+      label: Antes de criar
+      options:
+        - label: Decidi sobre o milestone. Pus no da etapa, ou deixei sem de propósito (manutenção, não conta no progresso).
+          required: true
+        - label: Não coloquei senha, chave ou dado pessoal de cliente no texto nem em anexo.
+          required: true

@@ -1,0 +1,38 @@
+name: Funcionalidade
+description: Algo novo que o projeto passa a fazer.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **O progresso do cliente sai dos milestones.** Issue sem milestone não entra na conta.
+        Título: comece com um verbo (ex.: "Enviar e-mail de convite"). O tipo já aparece ao lado, não repita no título.
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: O que o usuário passa a conseguir fazer
+      description: Uma ou duas frases, do ponto de vista de quem usa.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Como saber que está pronto
+      description: Uma lista curta e verificável.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: notas
+    attributes:
+      label: Referências e observações
+      description: Trecho da spec, issue relacionada, decisão já tomada. Opcional.
+  - type: checkboxes
+    id: milestone
+    attributes:
+      label: Antes de criar
+      options:
+        - label: Pus a issue no milestone da etapa (barra lateral, campo Milestone).
+          required: true
