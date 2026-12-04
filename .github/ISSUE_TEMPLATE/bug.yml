@@ -1,6 +1,7 @@
 name: Defeito
 description: Algo que já existe e não funciona como deveria.
 type: Bug
+projects: ["GWNexT-Technologies/2"]
 body:
   - type: markdown
     attributes:
