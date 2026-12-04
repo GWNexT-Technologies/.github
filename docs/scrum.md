@@ -6,10 +6,10 @@ organização) junta as issues de todos os repositórios.
 
 ## Como as peças se encaixam
 - **Issue** nasce dos formulários da org (Funcionalidade, Defeito, Tarefa). O *issue type* já diz o tipo; não há rótulo de tipo.
-- **Milestone** = etapa/entrega, e dele sai o progresso do cliente (regras no README: sem milestone não conta; fechar como
+- **Milestone** = etapa/entrega, e dele sai o progresso do cliente (regras no [padrão de issues](README.md): sem milestone não conta; fechar como
   *Não planejada* ou *Duplicada* tira do progresso).
 - **Épico** = issue pai; histórias e tarefas são sub-issues dela.
-- **Sprint, estimativa e prioridade** vivem no Project, não na issue. O milestone diz *o quê entrega*; a sprint diz *quando*.
+- **Sprint, estimativa e prioridade** vivem no Project, não na issue. O milestone diz *o que entrega*; a sprint diz *quando*.
 
 ## Project da organização (criar uma vez, pela interface)
 Campos:
@@ -24,7 +24,9 @@ Views:
 3. **Próxima sprint**: tabela, filtro `iteration:@next`
 4. **Roadmap**: por milestone
 5. **Bugs**: filtro `type:Bug`
-6. **Insights**: burndown e velocity por Sprint
+
+Insights (fora das views): o gráfico padrão de burn up, filtrado pela Sprint; velocity num gráfico customizado com a soma
+de Estimativa por Sprint.
 
 Automações (Workflows do Project): adicionar issues dos repositórios da org; *Item closed* → Feito; *Pull request
 merged* → Feito; arquivar Feito depois de 14 dias.
@@ -39,4 +41,4 @@ repositório publica imagem.
 
 ## Rótulos
 Poucos de propósito: `area:*`, `bloqueado` e `ci-completo` (o CI do site-backend usa para rodar tudo).
-`scripts/rotulos.sh <repo>...` os cria e atualiza.
+[`scripts/rotulos.sh`](../scripts/rotulos.sh) `<repo>...` os cria e atualiza.

@@ -9,7 +9,7 @@
 - [ ] Testes novos ou ajustados; lint e tipos passam
 - [ ] README/SPEC atualizados quando muda comportamento
 - [ ] Sem segredo no diff
-- [ ] CI verde no PR pronto (abra como rascunho; marque *Ready for review* quando for para valer)
+- [ ] CI verde no último push do PR (abra como rascunho; marque *Ready for review* quando for para valer)
 
 ## Riscos e reversão
 <!-- O que pode quebrar e como voltar atrás (tag anterior, revert). -->
