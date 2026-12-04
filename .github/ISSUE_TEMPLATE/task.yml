@@ -1,6 +1,7 @@
 name: Tarefa
 description: Trabalho que não é funcionalidade nem defeito (infra, documentação, refatoração).
 type: Task
+projects: ["GWNexT-Technologies/2"]
 body:
   - type: markdown
     attributes:

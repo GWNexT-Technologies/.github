@@ -1,6 +1,7 @@
 name: Funcionalidade
 description: Algo novo que o projeto passa a fazer.
 type: Feature
+projects: ["GWNexT-Technologies/2"]
 body:
   - type: markdown
     attributes:
