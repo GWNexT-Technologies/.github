@@ -30,7 +30,8 @@ repositórios. Papéis, responsabilidades e o roteiro das cerimônias ficam no r
 3. **Por milestone**: tabela agrupada por milestone, filtro `is:open`
 4. **Por pessoa**: quadro com uma raia por responsável, filtro `is:open -status:Backlog`
 5. **Entregas (milestones)**: tabela agrupada por milestone, filtro `has:milestone` (abertos e fechados)
-6. **Roadmap**: linha do tempo pela data de entrega do milestone, agrupada por repositório, filtro `has:milestone`
+6. **Roadmap**: linha do tempo com um marcador na data de entrega de cada milestone, agrupada por repositório, filtro
+   `has:milestone`
 7. **Bugs**: filtro `type:Bug is:open`, ordenada por Prioridade (depende do *issue type* estar preenchido)
 
 ## Insights
