@@ -1,39 +1,45 @@
 # Scrum na GWNext
 
 ## Cadência
-Sprint de 1 semana, começando na segunda: planejamento no primeiro dia, revisão e retrospectiva na sexta. O Project
+**Sprint = milestone.** Cada projeto tem as suas sprints, com cronograma próprio: a duração é a que a entrega pede e a
+data combinada fica na *Due date* do milestone. Planejamento no início da milestone, atualização curta todo dia útil,
+revisão e retrospectiva no fechamento. Nenhuma cerimônia tem dia fixo da semana. O Project
 [*GWNext Scrum*](https://github.com/orgs/GWNexT-Technologies/projects/2) (da organização) junta as issues de todos os
 repositórios. Papéis, responsabilidades e o roteiro das cerimônias ficam no repositório privado
 [gwnext-docs](https://github.com/GWNexT-Technologies/gwnext-docs), ligado ao Project.
 
 ## Como as peças se encaixam
 - **Issue** nasce dos formulários da org (Funcionalidade, Defeito, Tarefa). O *issue type* já diz o tipo; não há rótulo de tipo.
-- **Milestone** = etapa/entrega, e dele sai o progresso do cliente (regras no [padrão de issues](README.md): sem milestone não conta; fechar como
+- **Milestone** = sprint e etapa de entrega, e dele sai o progresso do cliente (regras no [padrão de issues](README.md): sem milestone não conta; fechar como
   *Não planejada* ou *Duplicada* tira do progresso).
+  Num produto com mais de um repositório, milestones de mesmo título são a mesma sprint.
 - **Épico** = issue pai; histórias e tarefas são sub-issues dela.
-- **Sprint, estimativa e prioridade** vivem no Project, não na issue. O milestone diz *o que entrega*; a sprint diz *quando*.
+- **Milestone** fica na issue e diz *o que entrega* e *até quando*; **estimativa e prioridade** vivem no Project.
+- Issue sem milestone (manutenção ou tarefa interna) fica fora das sprints e é puxada pela Prioridade.
 
 ## Campos do Project
 - **Status**: Backlog → Pronto → Em andamento → Em revisão → Feito
-- **Sprint**: iteração de 1 semana, começando na segunda. As próximas sprints são criadas no campo antes de acabarem.
+- **Milestone**: a sprint do item. Não há campo de iteração.
 - **Estimativa**: número (1, 2, 3, 5, 8; acima de 8 = quebrar)
 - **Prioridade**: P0 produção parada ou dado errado; P1 funcionalidade principal; P2 normal; P3 detalhe
 
 ## Views
-1. **Quadro da sprint**: quadro por Status, filtro `sprint:@current`, soma de Estimativa por coluna
-2. **Backlog por produto**: tabela agrupada por repositório, filtro `is:open no:sprint`, ordenada por Prioridade
-3. **Próxima sprint**: tabela agrupada por responsável, filtro `sprint:@next`
+1. **Quadro**: quadro por Status, filtro `is:open`, soma de Estimativa por coluna (o que fechou sai do quadro; o
+   entregue se vê em *Entregas (milestones)*)
+2. **Backlog por produto**: tabela agrupada por repositório, filtro `is:open status:Backlog`, ordenada por Prioridade
+3. **Por milestone**: tabela agrupada por milestone, filtro `is:open`
 4. **Por pessoa**: quadro com uma raia por responsável, filtro `is:open -status:Backlog`
-5. **Entregas (milestones)**: tabela agrupada por milestone, filtro `has:milestone`
-6. **Roadmap**: linha do tempo pelas datas da Sprint, agrupada por repositório, filtro `has:sprint`
+5. **Entregas (milestones)**: tabela agrupada por milestone, filtro `has:milestone` (abertos e fechados)
+6. **Roadmap**: linha do tempo com um marcador na data de entrega de cada milestone, agrupada por repositório, filtro
+   `has:milestone`
 7. **Bugs**: filtro `type:Bug is:open`, ordenada por Prioridade (depende do *issue type* estar preenchido)
 
 ## Insights
-- **Burn up** (padrão): progresso da organização ao longo do tempo
+- **Burn up** (padrão): itens abertos e concluídos da organização, dia a dia
 - **Status ao longo do tempo**: quantos itens havia em cada Status em cada data
 - **Progresso por produto**: itens por repositório e Status
-- **Velocity por sprint (pontos)**: soma de Estimativa por Sprint e Status
-- **Carga por pessoa (sprint atual)**: soma de Estimativa por responsável
+- **Entregas por milestone**: soma de Estimativa dos itens *Feito*, por milestone
+- **Carga por pessoa**: soma de Estimativa por responsável, filtro `is:open -status:Backlog`
 - **Prioridades em aberto por produto**: itens abertos por Prioridade e repositório
 
 ## Automações
@@ -46,12 +52,12 @@ repositórios. Papéis, responsabilidades e o roteiro das cerimônias ficam no r
 - **Arquivamento automático desligado**, para o histórico de Feito continuar nos gráficos.
 
 ## Definition of Ready (entra na sprint)
-Valor claro; "Como saber que está pronto" verificável; dependências conhecidas; milestone definido; estimada; cabe em
-uma sprint (senão vira épico).
+Valor claro; "Como saber que está pronto" verificável; dependências conhecidas; milestone definido; estimada; é uma
+fatia da milestone, não a entrega inteira (acima de 8 pontos vira épico).
 
 ## Definition of Done (sai da sprint)
 Critérios atendidos; testes passando; CI verde; documentação atualizada; PR mergeado; versão publicada quando o
-repositório publica imagem.
+repositório publica imagem. A sprint termina quando a revisão passa e o milestone é fechado.
 
 ## Rótulos
 Poucos de propósito: `area:*`, `bloqueado` e `ci-completo` (o CI do site-backend usa para rodar tudo).
